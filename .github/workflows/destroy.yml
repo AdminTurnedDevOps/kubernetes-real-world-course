@@ -28,11 +28,11 @@ jobs:
         aws-region: us-east-1
 
     - name: Setup Terraform
-      uses: hashicorp/setup-terraform@v1
+      uses: hashicorp/setup-terraform@v3
 
     - name: Terraform Init
       working-directory: Day-One/cluster/
-      run: terraform init -backend-config "bucket=terraformaws11" -backend-config "key=eks-prod.tfstate"
+      run: terraform init -backend-config "bucket=dj1bucket" -backend-config "key=eks-prod.tfstate"
     
     - name: Terraform Destroy
       working-directory: Day-One/cluster/

@@ -1,12 +1,13 @@
 terraform {
   backend "s3" {
-    bucket = "terraformaws11"
-    key    = "eks-terraform.tfstate"
+    bucket = "dj1bucket"
+    key    = "eks-prod.tfstate"
     region = "us-east-1"
   }
   required_providers {
     aws = {
       source = "hashicorp/aws"
+      version = ">= 6.2.0, < 7.0"
     }
   }
 }
@@ -127,6 +128,15 @@ resource "aws_eks_node_group" "worker-node-group" {
 }
 
 resource "aws_eks_addon" "csi" {
-  cluster_name = aws_eks_cluster.eks.name
-  addon_name   = "aws-ebs-csi-driver"
+  cluster_name             = aws_eks_cluster.eks.name
+  addon_name               = "aws-ebs-csi-driver"
+  addon_version            = "v1.48.0-eksbuild.1"
+
+  resolve_conflicts_on_create = "OVERWRITE"
+  resolve_conflicts_on_update = "OVERWRITE"
+
+
+  lifecycle {
+    ignore_changes = [configuration_values]
+  }
 }

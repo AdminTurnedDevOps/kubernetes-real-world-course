@@ -1,8 +1,8 @@
 terraform {
   backend "s3" {
-    bucket = "terraformaws11"
+    bucket = "djtrusted"
     key    = "aws-terraform-vpc-dev.tfstate"
-    region = "us-east-1"
+    region = "us-west-1"
   }
   required_providers {
     aws = {
@@ -12,7 +12,7 @@ terraform {
 }
 
 resource "aws_vpc" "main" {
- cidr_block = "10.0.0.0/16"
+ cidr_block = "10.16.0.0/16"
  
  tags = {
    Name = "${var.environment}-vpc"
@@ -21,9 +21,9 @@ resource "aws_vpc" "main" {
 
 resource "aws_subnet" "pubsub1" {
     vpc_id = aws_vpc.main.id
-    cidr_block = "10.0.1.0/24"
+    cidr_block = "10.16.1.0/24"
     map_public_ip_on_launch = true
-    availability_zone = "us-east-1a"
+    availability_zone = "us-west-1a"
     
     tags = {
         Name = "pubsub1-${var.environment}"
@@ -32,9 +32,9 @@ resource "aws_subnet" "pubsub1" {
 
 resource "aws_subnet" "pubsub2" {
     vpc_id = aws_vpc.main.id
-    cidr_block = "10.0.2.0/24"
+    cidr_block = "10.16.2.0/24"
     map_public_ip_on_launch = true
-    availability_zone = "us-east-1b"
+    availability_zone = "us-west-1b"
 
     tags = {
         Name = "pubsub2-${var.environment}"
@@ -43,8 +43,8 @@ resource "aws_subnet" "pubsub2" {
 
 resource "aws_subnet" "privsub1" {
     vpc_id = aws_vpc.main.id
-    cidr_block = "10.0.3.0/24"
-    availability_zone = "us-east-1c"
+    cidr_block = "10.16.3.0/24"
+    availability_zone = "us-west-1a"
 
     tags = {
         Name = "privsub1-${var.environment}"
@@ -53,8 +53,8 @@ resource "aws_subnet" "privsub1" {
 
 resource "aws_subnet" "privsub2" {
     vpc_id = aws_vpc.main.id
-    cidr_block = "10.0.4.0/24"
-    availability_zone = "us-east-1d"
+    cidr_block = "10.16.4.0/24"
+    availability_zone = "us-west-1b"
 
     tags = {
         Name = "privsub2-${var.environment}"

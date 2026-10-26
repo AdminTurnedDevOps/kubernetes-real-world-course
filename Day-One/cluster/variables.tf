@@ -1,11 +1,11 @@
 variable "pubsub1" {
   type = string
-  default = "subnet-051c49a4d8434be66"
+  default = "subnet-0c3fe234f335c8d3f"
 }
 
 variable "pubsub2" {
   type = string
-  default = "subnet-02273f25c912d46ee"
+  default = "subnet-01fbde2d1666dc9d7"
 }
 
 variable "eksIAMRole" {
@@ -20,7 +20,7 @@ variable "EKSClusterName" {
 
 variable "k8sVersion" {
   type = string
-  default = "1.26"
+  default = "1.33"
 }
 
 variable "workerNodeIAM" {
@@ -44,7 +44,7 @@ variable "min_size" {
 
 variable "instanceType" {
   type = list
-  default = ["t3.xlarge"]
+  default = ["t2.medium"]
 }
 
 variable "environment" {
